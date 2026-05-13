@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support — Radio Streaming WorldWideWeb</title>
+<meta name="description" content="Get help with Radio Streaming WorldWideWeb. FAQs, troubleshooting and contact information.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0e1a;
+    --surface: #131826;
+    --text: #e8ecf4;
+    --muted: #8b94a8;
+    --accent: #ff5e3a;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  nav {
+    padding: 24px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo { font-weight: 700; font-size: 18px; }
+  .logo .dot {
+    display: inline-block;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  nav ul { list-style: none; display: flex; gap: 28px; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  nav a:hover { color: var(--text); }
+  h1 {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin: 60px 0 12px;
+  }
+  .subtitle { color: var(--muted); font-size: 18px; margin-bottom: 48px; }
+  h2 {
+    font-size: 22px;
+    margin: 48px 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  details {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255,255,255,0.05);
+    cursor: pointer;
+  }
+  details summary {
+    font-weight: 600;
+    font-size: 16px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details summary::after {
+    content: '+';
+    color: var(--muted);
+    font-size: 24px;
+    font-weight: 300;
+    transition: transform 0.2s;
+  }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin-top: 12px; color: var(--muted); }
+  .contact-box {
+    background: var(--surface);
+    padding: 32px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.06);
+    margin: 32px 0;
+  }
+  .contact-box a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .contact-box a:hover { text-decoration: underline; }
+  footer {
+    margin-top: 80px;
+    padding: 32px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer a { color: var(--muted); text-decoration: none; margin: 0 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav>
+    <a href="index.html" style="text-decoration:none; color:inherit;"><div class="logo"><span class="dot"></span>Radio WorldWideWeb</div></a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
+  </nav>
+
+  <h1>Support</h1>
+  <p class="subtitle">Need a hand? Here's everything you need to know.</p>
+
+  <div class="contact-box">
+    <strong>Contact us</strong>
+    <p style="margin-top:8px; color: var(--muted);">For any question, bug report, station suggestion or feedback, email us at <a href="mailto:ionasrobert@gmail.com">ionasrobert@gmail.com</a>. We typically reply within 1–2 business days.</p>
+  </div>
+
+  <h2>Frequently asked questions</h2>
+
+  <details>
+    <summary>A station isn't playing — what should I do?</summary>
+    <p>Radio stations are streamed from servers owned by the broadcasters. Sometimes these servers go offline, change URL, or restrict access by country. Try another station to confirm your connection works. If a specific station has been broken for several days, please report it and we'll update or remove it.</p>
+  </details>
+
+  <details>
+    <summary>Why does the app need internet access?</summary>
+    <p>All stations are streamed live over the internet — none of the audio is stored locally. We recommend a Wi-Fi connection for the best quality, though cellular works fine for most stations.</p>
+  </details>
+
+  <details>
+    <summary>How do I save a station to favorites?</summary>
+    <p>Tap the heart icon next to any station, or open the now playing screen and tap the heart at the top. Your favorites appear in the Favorites tab and sync across the app instantly.</p>
+  </details>
+
+  <details>
+    <summary>Why are some stations missing album art or song info?</summary>
+    <p>Album artwork and now-playing metadata are provided by the radio broadcaster. Not all stations transmit this data, and some only send the song title without artist info. We do our best to fetch artwork automatically when enough info is available.</p>
+  </details>
+
+  <details>
+    <summary>Does the app work in the background?</summary>
+    <p>Yes. You can lock your screen, switch apps, or put your phone in your pocket — the station keeps playing. Use the lock screen or Control Center to pause and resume.</p>
+  </details>
+
+  <details>
+    <summary>Does it support CarPlay?</summary>
+    <p>Yes. Connect your iPhone to your CarPlay-compatible vehicle and the app will appear automatically. Browse favorites, recents and stations directly from your car display.</p>
+  </details>
+
+  <details>
+    <summary>How do I suggest a new station?</summary>
+    <p>Send the station name, country and stream URL (if you have it) to <a href="mailto:ionasrobert@gmail.com" style="color:var(--accent);">ionasrobert@gmail.com</a>. We'll review and add it in a future update.</p>
+  </details>
+
+  <details>
+    <summary>Why am I seeing ads?</summary>
+    <p>The app is free, and ads help cover the cost of running it. We keep ads non-intrusive and never interrupt audio playback. Ads do not track your listening habits.</p>
+  </details>
+
+  <details>
+    <summary>I'm seeing lyrics for the wrong song. Why?</summary>
+    <p>Lyrics are matched automatically using the title and artist data broadcast by the station. If the broadcaster sends incorrect or outdated metadata, the lyrics will reflect that. This is rare but unavoidable when it happens.</p>
+  </details>
+
+  <details>
+    <summary>Will my favorites sync between devices?</summary>
+    <p>Favorites are currently stored locally on each device. iCloud sync is on our roadmap for a future update.</p>
+  </details>
+
+  <details>
+    <summary>How do I delete my data?</summary>
+    <p>The app stores favorites and recents only on your device. To remove all data, simply delete the app — everything goes with it. We do not store any personal data on our servers.</p>
+  </details>
+
+</div>
+
+<footer>
+  <div class="container">
+    <a href="index.html">Home</a>·
+    <a href="privacy.html">Privacy Policy</a>·
+    <a href="mailto:ionasrobert@gmail.com">Contact</a>
+    <p style="margin-top:16px;">© 2026 Robert Ionas. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

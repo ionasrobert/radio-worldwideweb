@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radio Streaming WorldWideWeb — Listen to the World</title>
+<meta name="description" content="Stream 50,000+ live radio stations from every country. Discover music, sports, news and talk shows worldwide. Free for iPhone and iPad.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0e1a;
+    --surface: #131826;
+    --text: #e8ecf4;
+    --muted: #8b94a8;
+    --accent: #ff5e3a;
+    --accent-2: #ff9a3a;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  nav {
+    padding: 24px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.3px;
+  }
+  .logo .dot {
+    display: inline-block;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-right: 8px;
+    vertical-align: middle;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  nav ul { list-style: none; display: flex; gap: 28px; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  nav a:hover { color: var(--text); }
+  .hero {
+    padding: 80px 0 100px;
+    text-align: center;
+    background: radial-gradient(ellipse at top, rgba(255,94,58,0.15), transparent 60%);
+  }
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 72px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #fff 0%, var(--accent-2) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: clamp(17px, 2vw, 20px);
+    color: var(--muted);
+    max-width: 640px;
+    margin: 0 auto 40px;
+  }
+  .btn-appstore {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    color: #000;
+    padding: 14px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s;
+  }
+  .btn-appstore:hover { transform: translateY(-2px); }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    padding: 40px 0 100px;
+  }
+  .card {
+    background: var(--surface);
+    padding: 32px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .card .icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 18px;
+  }
+  .card h3 { font-size: 18px; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 15px; }
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 32px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer a { color: var(--muted); text-decoration: none; margin: 0 12px; }
+  footer a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav>
+    <div class="logo"><span class="dot"></span>Radio WorldWideWeb</div>
+    <ul>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h1>Listen to the world.</h1>
+    <p>Stream 50,000+ live radio stations from every country. Discover music, sports, news and talk shows from anywhere on Earth — free.</p>
+    <a href="#" class="btn-appstore">Download on the App Store →</a>
+  </section>
+
+  <section class="features">
+    <div class="card">
+      <div class="icon">🌍</div>
+      <h3>50,000+ stations</h3>
+      <p>Live FM, AM and internet radio from over 200 countries, in every language and genre.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎵</div>
+      <h3>Live metadata</h3>
+      <p>See the song title, artist and album art as it plays. Real-time lyrics when available.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⭐</div>
+      <h3>Favorites & recents</h3>
+      <p>Save what you love. Your last-played list is always one tap away.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🚗</div>
+      <h3>CarPlay & AirPlay</h3>
+      <p>Drive with your stations, or stream to any AirPlay-compatible speaker or HomePod.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔒</div>
+      <h3>Privacy-first</h3>
+      <p>No accounts, no tracking, no selling your data. Your taste stays yours.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎧</div>
+      <h3>Background play</h3>
+      <p>Keeps playing when you lock the screen, switch apps or pocket your phone.</p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="container">
+    <a href="support.html">Support</a>·
+    <a href="privacy.html">Privacy Policy</a>·
+    <a href="mailto:ionasrobert@gmail.com">Contact</a>
+    <p style="margin-top:16px;">© 2026 Robert Ionas. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
