@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The world directory — Radio Streaming WorldWideWeb</title>
-<meta name="description" content="Every station in the public radio-browser.info listing, sorted by country: 10,000 stations across 197 countries. The reference directory we work from — not the app's licensed catalogue.">
+<title>Every station, by country — Radio Streaming WorldWideWeb</title>
+<meta name="description" content="Every station the app can play, grouped by country, with the permission each one is carried under.">
 <meta name="robots" content="noindex">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -116,27 +116,27 @@
   </nav>
 
   <header class="page">
-    <h1>The world directory</h1>
-    <p class="lede">Every station in the public <a class="inline" href="https://www.radio-browser.info" target="_blank" rel="noopener">radio-browser.info</a> listing, sorted by country. This is the reference we work from when we go looking for broadcasters to ask.</p>
+    <h1>Every station, by country</h1>
+    <p class="lede">The full contents of the <a class="inline" href="index.html#stations">catalogue the app reads</a>, grouped by country, with the permission each station is carried under.</p>
   </header>
 
   <div class="notice">
-    <h2>This is not what the app plays</h2>
-    <p>The app plays a <a class="inline" href="index.html#stations">licensed catalogue</a> — only stations whose broadcaster has published a permission we can point at, one policy link per station. A station listed on this page is <strong>not</strong> in the app.</p>
-    <p>radio-browser.info publishes its <em>metadata</em> under CC0. That covers the listing you are reading; it is not permission from the broadcaster to play the stream, which is why the two lists are different sizes. Stream URLs are deliberately not reproduced here — each station links to its own homepage instead.</p>
-    <p>Broadcasters: if you are listed below and want to be in the app, or want to be left out of this page, write to <a class="inline" href="mailto:office@docsprinting.ro?subject=Radio%20WorldWideWeb%20-%20directory">office@docsprinting.ro</a>.</p>
+    <h2>Two kinds of entry, and the difference matters</h2>
+    <p>A few broadcasters <strong>publish their stream URLs themselves</strong> for use in third-party players — Český rozhlas, VRT, WFMU, ORANGE 94.0, Radio Bern RaBe. Those stations are carried on that published policy, which is linked from <a class="inline" href="https://albums.qrl.ro/radio/rights.html" target="_blank" rel="noopener">the register</a>.</p>
+    <p>Everything else comes from the <strong>public radio-browser.info directory</strong>, whose data is CC0. That covers the listing — it is <em>not</em> an individual permission from the broadcaster, and none was requested. Each station's row says which of the two it is.</p>
+    <p>Broadcasters: if you are listed here and want to be removed, or want to be carried under your own terms instead, write to <a class="inline" href="mailto:office@docsprinting.ro?subject=Radio%20WorldWideWeb%20-%20directory">office@docsprinting.ro</a>. We act on reports within 48 hours. Stream URLs are deliberately not reproduced on this page.</p>
   </div>
 
   <div class="stats" id="stats">
     <div class="stat"><b>—</b><span>stations</span></div>
     <div class="stat"><b>—</b><span>countries</span></div>
-    <div class="stat"><b>—</b><span>with an HTTPS stream</span></div>
-    <div class="stat"><b>—</b><span>listing fetched</span></div>
+    <div class="stat"><b>—</b><span>permissions</span></div>
+    <div class="stat"><b>—</b><span>catalogue</span></div>
   </div>
 
   <div class="controls">
     <input id="q" type="search" placeholder="Filter by country or station name…" aria-label="Filter">
-    <label><input type="checkbox" id="only-https"> only stations with an HTTPS stream</label>
+    <label><input type="checkbox" id="only-evidenced"> only broadcasters who published their own stream URLs</label>
     <span class="count" id="count"></span>
   </div>
 
@@ -160,9 +160,10 @@
   var grid = document.getElementById('grid');
   var statsEl = document.getElementById('stats');
   var q = document.getElementById('q');
-  var onlyHttps = document.getElementById('only-https');
+  var onlyEvidenced = document.getElementById('only-evidenced');
   var countEl = document.getElementById('count');
   var DATA = null;
+  var DIRECTORY_BASIS = 'radio-browser-directory';
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -174,67 +175,82 @@
     var d = new Date(iso);
     return isNaN(d) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   }
+  function evidenced(basis) { return basis !== DIRECTORY_BASIS; }
 
   fetch('directory.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) { DATA = d; boot(); })
     .catch(function () {
-      grid.innerHTML = '<p style="color:var(--muted)">The directory could not be loaded. ' +
+      grid.innerHTML = '<p style="color:var(--muted)">The listing could not be loaded. ' +
         'Read it directly: <a class="inline" href="directory.json">directory.json</a>.</p>';
     });
 
   function boot() {
+    var permissions = Object.keys(DATA.rights).length;
     statsEl.innerHTML = [
       [nf(DATA.stations), 'stations'],
       [nf(DATA.countries), 'countries'],
-      [nf(DATA.httpsStations), 'with an HTTPS stream'],
-      [prettyDate(DATA.fetched), 'listing fetched']
+      [permissions, permissions === 1 ? 'permission' : 'permissions'],
+      [DATA.version, 'catalogue · ' + prettyDate(DATA.updated)]
     ].map(function (s) {
       return '<div class="stat"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>';
     }).join('');
 
     DATA.countryList.forEach(function (c) {
       c._q = (c.name + ' ' + c.cc).toLowerCase();
+      c._evidenced = c.s.filter(function (s) { return evidenced(s[2]); }).length;
     });
 
     render();
     var t;
     q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(render, 140); });
-    onlyHttps.addEventListener('change', render);
+    onlyEvidenced.addEventListener('change', render);
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
   }
 
-  // Station rows are built only when a country is opened — 10,000 of them at
+  // Linked to from the country cards on the home page: #ro opens Romania.
+  function openFromHash() {
+    var cc = (location.hash || '').replace('#', '').toLowerCase();
+    if (!cc) return;
+    var el = grid.querySelector('details.country[data-cc="' + cc.replace(/[^a-z]/g, '') + '"]');
+    if (!el) return;
+    el.open = true;
+    el.scrollIntoView({ block: 'center' });
+  }
+
+  // Station rows are built only when a country is opened — 29,000 of them at
   // once is a second of blocked scrolling for a list nobody reads end to end.
-  function rowsHTML(c, term, httpsOnly) {
+  function rowsHTML(c, term, evidencedOnly) {
     var out = [];
     for (var i = 0; i < c.s.length; i++) {
       var s = c.s[i];
-      if (httpsOnly && !s[3]) continue;
+      if (evidencedOnly && !evidenced(s[2])) continue;
       if (term && (s[0] + ' ' + s[1]).toLowerCase().indexOf(term) === -1 && c._q.indexOf(term) === -1) continue;
-      var name = esc(s[0]) || '(unnamed)';
-      out.push('<div class="row"><div class="n2">' +
-        (s[2] ? '<a href="' + esc(s[2]) + '" target="_blank" rel="noopener nofollow">' + name + '</a>' : name) +
-        (s[3] ? '<span class="badge">https</span>' : '') +
-        '</div>' + (s[1] ? '<div class="t">' + esc(s[1].split(';').join(' · ')) + '</div>' : '') +
-        '</div>');
+      var meta = [
+        (s[1] || '').split(';').filter(Boolean).slice(0, 4).join(' · '),
+        (s[3] || '').toUpperCase()
+      ].filter(Boolean).join(' — ');
+      out.push('<div class="row"><div class="n2">' + (esc(s[0]) || '(unnamed)') +
+        (evidenced(s[2]) ? '<span class="badge">' + esc(DATA.rights[s[2]] || s[2]) + '</span>' : '') +
+        '</div>' + (meta ? '<div class="t">' + esc(meta) + '</div>' : '') + '</div>');
     }
     return out.length ? out.join('') : '<div class="row"><div class="t">No station matches here.</div></div>';
   }
 
   function render() {
     var term = q.value.trim().toLowerCase();
-    var httpsOnly = onlyHttps.checked;
+    var evidencedOnly = onlyEvidenced.checked;
     var shownCountries = 0, shownStations = 0;
 
     var html = DATA.countryList.map(function (c) {
-      var n = httpsOnly ? c.https : c.n;
+      var n = evidencedOnly ? c._evidenced : c.n;
       if (!n) return '';
       var hit = 0;
-      if (!term) hit = n;
-      else if (c._q.indexOf(term) !== -1) hit = n;
+      if (!term || c._q.indexOf(term) !== -1) hit = n;
       else {
         for (var i = 0; i < c.s.length; i++) {
-          if (httpsOnly && !c.s[i][3]) continue;
+          if (evidencedOnly && !evidenced(c.s[i][2])) continue;
           if ((c.s[i][0] + ' ' + c.s[i][1]).toLowerCase().indexOf(term) !== -1) hit++;
         }
       }
@@ -256,7 +272,7 @@
         var box = el.querySelector('.rows');
         if (!el.open || !box.dataset.pending) return;
         var c = DATA.countryList.filter(function (x) { return x.cc === el.dataset.cc; })[0];
-        box.innerHTML = rowsHTML(c, q.value.trim().toLowerCase(), onlyHttps.checked);
+        box.innerHTML = rowsHTML(c, q.value.trim().toLowerCase(), onlyEvidenced.checked);
         delete box.dataset.pending;
       });
     });

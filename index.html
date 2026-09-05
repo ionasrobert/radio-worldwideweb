@@ -155,26 +155,29 @@
   .filter .count { color: var(--muted); font-size: 14px; }
   .country-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
   .country {
+    display: block;
     background: var(--surface);
     border: 1px solid rgba(255,255,255,0.06);
     border-radius: 16px;
-    padding: 20px 20px 8px;
+    padding: 20px;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color .2s, transform .2s;
   }
+  .country:hover { border-color: rgba(255,94,58,0.4); transform: translateY(-2px); }
   .country-head { display: flex; align-items: baseline; gap: 10px; }
   .country-head .flag { font-size: 26px; line-height: 1; }
   .country-head h3 { font-size: 17px; font-weight: 700; }
   .country-head .n { margin-left: auto; color: var(--muted); font-size: 13px; white-space: nowrap; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
   .chip {
-    font-size: 12px;
-    padding: 4px 10px;
+    font-size: 11.5px;
+    padding: 3px 9px;
     border-radius: 999px;
     background: rgba(255,94,58,0.10);
     border: 1px solid rgba(255,94,58,0.25);
     color: var(--accent-2);
-    text-decoration: none;
   }
-  .chip:hover { background: rgba(255,94,58,0.2); color: #fff; }
   details.stations { margin: 6px -6px 0; }
   details.stations > summary {
     cursor: pointer;
@@ -191,6 +194,17 @@
   .station { padding: 9px 6px; border-top: 1px solid rgba(255,255,255,0.05); }
   .station .name { font-size: 14px; }
   .station .meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .bases { margin-top: 16px; display: grid; gap: 10px; }
+  .basis {
+    background: var(--surface); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px; padding: 14px 16px;
+  }
+  .basis .top { display: flex; align-items: baseline; gap: 10px; }
+  .basis .who { font-weight: 600; font-size: 14px; }
+  .basis .cnt { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .basis p { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+  .basis a { color: var(--accent-2); text-decoration: none; }
+  .basis a:hover { color: var(--text); }
   .cat-note { color: var(--muted); font-size: 14px; margin-top: 28px; }
   footer {
     border-top: 1px solid rgba(255,255,255,0.06);
@@ -226,7 +240,7 @@
     <div class="card">
       <div class="icon">🌍</div>
       <h3>A globe, not a list</h3>
-      <p>Stations sit on a slow-turning 3D globe. Only countries we have cleared light up — tap one to hear it. <span id="feat-countries"></span></p>
+      <p>Stations sit on a slow-turning 3D globe. Tap a country to hear what is on the air there. <span id="feat-countries"></span></p>
     </div>
     <div class="card">
       <div class="icon">📄</div>
@@ -235,8 +249,8 @@
     </div>
     <div class="card">
       <div class="icon">⚖️</div>
-      <h3>Permission first</h3>
-      <p>Every station names the broadcaster policy it is carried under. A station without one — or on a non-HTTPS stream — makes the app reject the whole catalogue.</p>
+      <h3>Named sources</h3>
+      <p>Every station names what it is carried under — a broadcaster's own published policy for a handful, the public radio-browser.info directory for the rest. <a class="inline" href="#stations">Both are spelled out below.</a></p>
     </div>
     <div class="card">
       <div class="icon">🎵</div>
@@ -258,27 +272,30 @@
   <section class="catalogue" id="stations">
     <div class="section-head">
       <h2>Where the stations come from</h2>
-      <p>Nothing here is scraped and nothing is hosted by us. The app plays each broadcaster's own published stream URL, and the list of those URLs lives in one public JSON document — the same one you can read below.</p>
+      <p>Nothing is hosted, recorded or re-streamed by us — every station plays from the broadcaster's own stream URL. Which URLs those are, and what each one is carried under, lives in one public JSON document. Here is what is in it.</p>
     </div>
 
     <div class="cat-lead">
       <div class="card">
         <p>The app ships with a copy of the catalogue so it works on first launch, then checks a single pinned address at most once a week:</p>
         <p><code>https://albums.qrl.ro/radio/catalog.json</code></p>
-        <p>That document carries the stations <strong>and</strong> the broadcaster permissions covering them, so the two can never arrive out of step. Before it is applied, the app checks that every station names a permission that exists, that every permission links to a public policy page over HTTPS, and that every stream URL is HTTPS. If one station fails, the whole catalogue is refused and the previous one keeps playing.</p>
-        <p>Because the list is data and not code, adding a broadcaster who says yes takes a file upload — not an App Store update. Nothing about how the app behaves arrives this way.</p>
-        <p>Read the same content as a page: <a class="inline" href="https://albums.qrl.ro/radio/rights.html" target="_blank" rel="noopener">the public rights register</a> · <a class="inline" href="catalog.json">raw JSON</a>. If you are a broadcaster and want to be added, removed, or credited differently, write to <a class="inline" href="mailto:office@docsprinting.ro?subject=Radio%20WorldWideWeb%20-%20catalogue">office@docsprinting.ro</a> — we act on reports within 48 hours.</p>
+        <p>That document carries the stations <strong>and</strong> the permissions they are filed under, so the two can never arrive out of step. Before it is applied, the app checks that every station names a permission that exists, that every permission links to a public page over HTTPS, and that every stream URL is HTTPS. If one station fails, the whole catalogue is refused and the previous one keeps playing.</p>
+        <p>The permissions are not all of one kind, and the register says which is which. A few broadcasters publish their stream URLs for third-party players themselves, and are carried on that basis. The rest come from the <strong>public radio-browser.info directory</strong>, whose data is CC0 — that covers the listing, not an individual permission from the broadcaster, and none was requested. A broadcaster who asks is removed from the next catalogue.</p>
+        <p>Read it yourself: <a class="inline" href="https://albums.qrl.ro/radio/rights.html" target="_blank" rel="noopener">the public rights register</a> · <a class="inline" href="https://albums.qrl.ro/radio/catalog.json" target="_blank" rel="noopener">raw catalogue JSON</a> · <a class="inline" href="directory.html">every station, by country</a>. Broadcasters: <a class="inline" href="mailto:office@docsprinting.ro?subject=Radio%20WorldWideWeb%20-%20catalogue">office@docsprinting.ro</a> — we act on reports within 48 hours.</p>
       </div>
-      <div class="stats" id="stats">
-        <div class="stat"><b>—</b><span>stations</span></div>
-        <div class="stat"><b>—</b><span>countries</span></div>
-        <div class="stat"><b>—</b><span>broadcasters</span></div>
-        <div class="stat"><b>—</b><span>catalogue</span></div>
+      <div>
+        <div class="stats" id="stats">
+          <div class="stat"><b>—</b><span>stations</span></div>
+          <div class="stat"><b>—</b><span>countries</span></div>
+          <div class="stat"><b>—</b><span>permissions</span></div>
+          <div class="stat"><b>—</b><span>catalogue</span></div>
+        </div>
+        <div id="bases" class="bases"></div>
       </div>
     </div>
 
     <div class="filter">
-      <input id="q" type="search" placeholder="Filter by country, station, genre or broadcaster…" aria-label="Filter stations">
+      <input id="q" type="search" placeholder="Filter countries…" aria-label="Filter countries">
       <span class="count" id="q-count"></span>
     </div>
 
@@ -288,7 +305,7 @@
       </noscript>
     </div>
 
-    <p class="cat-note">Every country in the catalogue is listed above — the app shows exactly these and nothing else. Countries appear here as broadcasters give their permission, so this list is short on purpose. The reference we work from is much longer: <a class="inline" href="directory.html">the public world directory</a>, 10,000 stations across 197 countries, none of which the app plays until its broadcaster says yes.</p>
+    <p class="cat-note">Every country in the catalogue is listed above — the app shows exactly these and nothing else. For the stations inside each one, open <a class="inline" href="directory.html">the full listing</a>.</p>
   </section>
 </div>
 
@@ -305,127 +322,76 @@
 (function () {
   var elCountries = document.getElementById('countries');
   var elStats = document.getElementById('stats');
+  var elBases = document.getElementById('bases');
   var elHero = document.getElementById('hero-stats');
   var elFeat = document.getElementById('feat-countries');
   var elQ = document.getElementById('q');
   var elQCount = document.getElementById('q-count');
-
-  var regionNames = null;
-  try { regionNames = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) {}
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-
-  function countryName(code, fallback) {
-    if (regionNames && code) {
-      try {
-        var n = regionNames.of(String(code).toUpperCase());
-        if (n && n.toUpperCase() !== String(code).toUpperCase()) return n;
-      } catch (e) {}
-    }
-    return fallback || code || 'Unknown';
-  }
-
+  function nf(n) { return Number(n).toLocaleString('en-GB'); }
   function prettyDate(iso) {
     var d = new Date(iso);
-    if (isNaN(d)) return iso;
-    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    return isNaN(d) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   }
+  // The register writes broadcaster names in **bold**; keep that, drop the rest.
+  function light(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
 
-  function genres(s) {
-    return (s.genre || '').split(';').map(function (g) { return g.trim(); })
-      .filter(Boolean).join(' · ');
-  }
-
-  fetch('catalog.json', { cache: 'no-cache' })
+  // The catalogue itself is ~10 MB and lives where the app reads it. The page
+  // loads a 23 KB summary of it instead; per-station lists are on directory.html.
+  fetch('catalog-summary.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(render)
     .catch(function () {
       elCountries.innerHTML = '<div class="card"><p>The catalogue could not be loaded right now. ' +
-        'Read it directly: <a class="inline" href="catalog.json">catalog.json</a>.</p></div>';
+        'Read it directly: <a class="inline" href="https://albums.qrl.ro/radio/catalog.json">catalog.json</a>.</p></div>';
     });
 
   function render(cat) {
-    var rights = {};
-    (cat.rights || []).forEach(function (r) { rights[r.id] = r; });
+    var countries = cat.countryList;
 
-    // Group every station by country — whatever countries the catalogue holds.
-    var byCode = {};
-    (cat.stations || []).forEach(function (s) {
-      var code = (s.countryCode || '??').toLowerCase();
-      if (!byCode[code]) {
-        byCode[code] = { code: code, flag: s.flag || '', name: countryName(code, s.country), stations: [] };
-      }
-      byCode[code].stations.push(s);
-    });
-
-    var countries = Object.keys(byCode).map(function (k) { return byCode[k]; });
-    countries.sort(function (a, b) {
-      return b.stations.length - a.stations.length || a.name.localeCompare(b.name);
-    });
-
-    var broadcasters = {};
-    (cat.stations || []).forEach(function (s) {
-      var r = rights[s.rightsBasis];
-      if (r) broadcasters[r.broadcaster] = true;
-    });
-    var nBroadcasters = Object.keys(broadcasters).length;
-
-    // Stats + hero
-    var stats = [
-      [cat.stations.length, 'stations'],
-      [countries.length, countries.length === 1 ? 'country' : 'countries'],
-      [nBroadcasters, nBroadcasters === 1 ? 'broadcaster' : 'broadcasters'],
+    elStats.innerHTML = [
+      [nf(cat.stations), 'stations'],
+      [nf(cat.countries), 'countries'],
+      [cat.rights.length, cat.rights.length === 1 ? 'permission' : 'permissions'],
       [cat.version, 'catalogue · ' + prettyDate(cat.updated)]
-    ];
-    elStats.innerHTML = stats.map(function (s) {
+    ].map(function (s) {
       return '<div class="stat"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>';
     }).join('');
 
+    elBases.innerHTML = cat.rights.map(function (r) {
+      return '<div class="basis"><div class="top"><span class="who">' + esc(r.broadcaster) + '</span>' +
+        '<span class="cnt">' + nf(r.count) + (r.count === 1 ? ' station · ' : ' stations · ') +
+        (r.allowsAds ? 'ads on' : 'ads suppressed') + '</span></div>' +
+        '<p>' + light(r.summary) + ' <a href="' + esc(r.policyURL) + '" target="_blank" rel="noopener">' +
+        esc(r.policyTitle) + ' ↗</a></p></div>';
+    }).join('');
+
     if (elHero) {
-      elHero.textContent = cat.stations.length + ' stations · ' + countries.length +
-        (countries.length === 1 ? ' country · ' : ' countries · ') + nBroadcasters +
-        (nBroadcasters === 1 ? ' broadcaster · updated ' : ' broadcasters · updated ') + prettyDate(cat.updated);
+      elHero.textContent = nf(cat.stations) + ' stations · ' + nf(cat.countries) +
+        ' countries · updated ' + prettyDate(cat.updated);
     }
     if (elFeat) {
-      elFeat.textContent = 'Today that is ' + countries.length +
-        (countries.length === 1 ? ' country.' : ' countries.');
+      elFeat.textContent = 'Today that is ' + nf(cat.countries) + ' countries.';
     }
 
+    var byId = {};
+    cat.rights.forEach(function (r) { byId[r.id] = r.broadcaster; });
+
     elCountries.innerHTML = countries.map(function (c) {
-      var used = {};
-      c.stations.forEach(function (s) { if (rights[s.rightsBasis]) used[s.rightsBasis] = rights[s.rightsBasis]; });
-
-      var chips = Object.keys(used).map(function (id) {
-        var r = used[id];
-        return '<a class="chip" href="' + esc(r.policyURL) + '" target="_blank" rel="noopener" title="' +
-          esc(r.policyTitle || r.broadcaster) + '">' + esc(r.broadcaster) + ' ↗</a>';
+      var chips = c.bases.map(function (id) {
+        return '<span class="chip">' + esc(byId[id] || id) + '</span>';
       }).join('');
-
-      var list = c.stations.slice().sort(function (a, b) { return a.name.localeCompare(b.name); })
-        .map(function (s) {
-          var r = rights[s.rightsBasis];
-          var meta = [genres(s), (s.format || '').toUpperCase(), r ? r.broadcaster : s.rightsBasis]
-            .filter(Boolean).join(' — ');
-          return '<div class="station"><div class="name">' + esc(s.name) + '</div>' +
-                 '<div class="meta">' + esc(meta) + '</div></div>';
-        }).join('');
-
-      var n = c.stations.length;
-      return '<div class="country" data-search="' + esc(
-                (c.name + ' ' + c.code + ' ' + c.stations.map(function (s) {
-                  var r = rights[s.rightsBasis];
-                  return s.name + ' ' + (s.genre || '') + ' ' + (r ? r.broadcaster : '');
-                }).join(' ')).toLowerCase()) + '">' +
+      return '<a class="country" href="directory.html#' + esc(c.cc) + '" ' +
+        'data-search="' + esc((c.name + ' ' + c.cc).toLowerCase()) + '">' +
         '<div class="country-head"><span class="flag">' + esc(c.flag) + '</span>' +
-        '<h3>' + esc(c.name) + '</h3><span class="n">' + n + (n === 1 ? ' station' : ' stations') + '</span></div>' +
-        '<div class="chips">' + chips + '</div>' +
-        '<details class="stations"><summary>' + (n === 1 ? 'Show the station' : 'Show all ' + n + ' stations') +
-        '</summary>' + list + '</details>' +
-        '</div>';
+        '<h3>' + esc(c.name) + '</h3><span class="n">' + nf(c.n) +
+        (c.n === 1 ? ' station' : ' stations') + '</span></div>' +
+        '<div class="chips">' + chips + '</div></a>';
     }).join('');
 
     updateCount(countries.length, countries.length);
@@ -445,8 +411,8 @@
 
   function updateCount(shown, total) {
     elQCount.textContent = shown === total
-      ? (total + (total === 1 ? ' country' : ' countries') + ' in the catalogue')
-      : (shown + ' of ' + total + ' countries');
+      ? (nf(total) + (total === 1 ? ' country' : ' countries') + ' in the catalogue')
+      : (nf(shown) + ' of ' + nf(total) + ' countries');
   }
 })();
 </script>
