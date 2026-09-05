@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The world directory — Radio Streaming WorldWideWeb</title>
+<meta name="description" content="Every station in the public radio-browser.info listing, sorted by country: 10,000 stations across 197 countries. The reference directory we work from — not the app's licensed catalogue.">
+<meta name="robots" content="noindex">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0e1a;
+    --surface: #131826;
+    --text: #e8ecf4;
+    --muted: #8b94a8;
+    --accent: #ff5e3a;
+    --accent-2: #ff9a3a;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  nav { padding: 24px 0; display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-weight: 700; font-size: 18px; letter-spacing: -0.3px; }
+  .logo a { color: inherit; text-decoration: none; }
+  .logo .dot {
+    display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); margin-right: 8px; vertical-align: middle;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  nav ul { list-style: none; display: flex; gap: 28px; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  nav a:hover, nav a[aria-current] { color: var(--text); }
+  header.page { padding: 40px 0 8px; }
+  header.page h1 {
+    font-size: clamp(32px, 5.5vw, 56px); font-weight: 800;
+    letter-spacing: -1.5px; line-height: 1.05; margin-bottom: 18px;
+  }
+  header.page p.lede { color: var(--muted); max-width: 680px; font-size: 17px; }
+  a.inline { color: var(--accent-2); text-decoration: none; border-bottom: 1px solid rgba(255,154,58,0.35); }
+  a.inline:hover { color: var(--text); border-bottom-color: var(--text); }
+  .notice {
+    margin: 32px 0;
+    background: var(--surface);
+    border: 1px solid rgba(255,94,58,0.3);
+    border-left: 3px solid var(--accent);
+    border-radius: 14px;
+    padding: 22px 24px;
+  }
+  .notice h2 { font-size: 16px; margin-bottom: 8px; }
+  .notice p { color: var(--muted); font-size: 15px; }
+  .notice p + p { margin-top: 10px; }
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: rgba(255,255,255,0.06); border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06); margin-bottom: 28px;
+  }
+  @media (max-width: 620px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat { background: var(--surface); padding: 18px 20px; }
+  .stat b { display: block; font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+  .stat span { color: var(--muted); font-size: 13px; }
+  .controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 22px; }
+  .controls input[type=search] {
+    flex: 1 1 280px; background: var(--surface); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 11px 14px; color: var(--text); font: inherit; font-size: 15px;
+  }
+  .controls input[type=search]:focus { outline: none; border-color: var(--accent); }
+  .controls label { color: var(--muted); font-size: 14px; display: flex; align-items: center; gap: 7px; cursor: pointer; }
+  .controls .count { color: var(--muted); font-size: 14px; margin-left: auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; align-items: start; }
+  .country { background: var(--surface); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; }
+  .country > summary {
+    cursor: pointer; list-style: none; padding: 16px 18px;
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .country > summary::-webkit-details-marker { display: none; }
+  .country > summary .flag { font-size: 22px; line-height: 1; }
+  .country > summary .name { font-weight: 600; font-size: 16px; }
+  .country > summary .n { margin-left: auto; color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .country[open] > summary { border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .rows { padding: 4px 18px 14px; max-height: 460px; overflow-y: auto; }
+  .row { padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .row:last-child { border-bottom: 0; }
+  .row .n2 { font-size: 14px; }
+  .row .n2 a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.15); }
+  .row .n2 a:hover { color: var(--accent-2); }
+  .row .t { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .badge {
+    font-size: 10px; letter-spacing: .04em; text-transform: uppercase;
+    padding: 2px 6px; border-radius: 5px; margin-left: 7px; vertical-align: 1px;
+    background: rgba(255,94,58,0.12); border: 1px solid rgba(255,94,58,0.25); color: var(--accent-2);
+  }
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.06); margin-top: 60px;
+    padding: 32px 0; text-align: center; color: var(--muted); font-size: 14px;
+  }
+  footer a { color: var(--muted); text-decoration: none; margin: 0 12px; }
+  footer a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav>
+    <div class="logo"><a href="index.html"><span class="dot"></span>Radio WorldWideWeb</a></div>
+    <ul>
+      <li><a href="index.html#stations">Stations</a></li>
+      <li><a href="directory.html" aria-current="page">Directory</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
+  </nav>
+
+  <header class="page">
+    <h1>The world directory</h1>
+    <p class="lede">Every station in the public <a class="inline" href="https://www.radio-browser.info" target="_blank" rel="noopener">radio-browser.info</a> listing, sorted by country. This is the reference we work from when we go looking for broadcasters to ask.</p>
+  </header>
+
+  <div class="notice">
+    <h2>This is not what the app plays</h2>
+    <p>The app plays a <a class="inline" href="index.html#stations">licensed catalogue</a> — only stations whose broadcaster has published a permission we can point at, one policy link per station. A station listed on this page is <strong>not</strong> in the app.</p>
+    <p>radio-browser.info publishes its <em>metadata</em> under CC0. That covers the listing you are reading; it is not permission from the broadcaster to play the stream, which is why the two lists are different sizes. Stream URLs are deliberately not reproduced here — each station links to its own homepage instead.</p>
+    <p>Broadcasters: if you are listed below and want to be in the app, or want to be left out of this page, write to <a class="inline" href="mailto:office@docsprinting.ro?subject=Radio%20WorldWideWeb%20-%20directory">office@docsprinting.ro</a>.</p>
+  </div>
+
+  <div class="stats" id="stats">
+    <div class="stat"><b>—</b><span>stations</span></div>
+    <div class="stat"><b>—</b><span>countries</span></div>
+    <div class="stat"><b>—</b><span>with an HTTPS stream</span></div>
+    <div class="stat"><b>—</b><span>listing fetched</span></div>
+  </div>
+
+  <div class="controls">
+    <input id="q" type="search" placeholder="Filter by country or station name…" aria-label="Filter">
+    <label><input type="checkbox" id="only-https"> only stations with an HTTPS stream</label>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="grid" id="grid">
+    <noscript><p style="color:var(--muted)">This directory is generated from <a class="inline" href="directory.json">directory.json</a>.</p></noscript>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <a href="index.html">Home</a>·
+    <a href="support.html">Support</a>·
+    <a href="privacy.html">Privacy Policy</a>·
+    <a href="mailto:office@docsprinting.ro">Contact</a>
+    <p style="margin-top:16px;">© 2026 Robert Ionas. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var grid = document.getElementById('grid');
+  var statsEl = document.getElementById('stats');
+  var q = document.getElementById('q');
+  var onlyHttps = document.getElementById('only-https');
+  var countEl = document.getElementById('count');
+  var DATA = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function nf(n) { return Number(n).toLocaleString('en-GB'); }
+  function prettyDate(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  fetch('directory.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { DATA = d; boot(); })
+    .catch(function () {
+      grid.innerHTML = '<p style="color:var(--muted)">The directory could not be loaded. ' +
+        'Read it directly: <a class="inline" href="directory.json">directory.json</a>.</p>';
+    });
+
+  function boot() {
+    statsEl.innerHTML = [
+      [nf(DATA.stations), 'stations'],
+      [nf(DATA.countries), 'countries'],
+      [nf(DATA.httpsStations), 'with an HTTPS stream'],
+      [prettyDate(DATA.fetched), 'listing fetched']
+    ].map(function (s) {
+      return '<div class="stat"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>';
+    }).join('');
+
+    DATA.countryList.forEach(function (c) {
+      c._q = (c.name + ' ' + c.cc).toLowerCase();
+    });
+
+    render();
+    var t;
+    q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(render, 140); });
+    onlyHttps.addEventListener('change', render);
+  }
+
+  // Station rows are built only when a country is opened — 10,000 of them at
+  // once is a second of blocked scrolling for a list nobody reads end to end.
+  function rowsHTML(c, term, httpsOnly) {
+    var out = [];
+    for (var i = 0; i < c.s.length; i++) {
+      var s = c.s[i];
+      if (httpsOnly && !s[3]) continue;
+      if (term && (s[0] + ' ' + s[1]).toLowerCase().indexOf(term) === -1 && c._q.indexOf(term) === -1) continue;
+      var name = esc(s[0]) || '(unnamed)';
+      out.push('<div class="row"><div class="n2">' +
+        (s[2] ? '<a href="' + esc(s[2]) + '" target="_blank" rel="noopener nofollow">' + name + '</a>' : name) +
+        (s[3] ? '<span class="badge">https</span>' : '') +
+        '</div>' + (s[1] ? '<div class="t">' + esc(s[1].split(';').join(' · ')) + '</div>' : '') +
+        '</div>');
+    }
+    return out.length ? out.join('') : '<div class="row"><div class="t">No station matches here.</div></div>';
+  }
+
+  function render() {
+    var term = q.value.trim().toLowerCase();
+    var httpsOnly = onlyHttps.checked;
+    var shownCountries = 0, shownStations = 0;
+
+    var html = DATA.countryList.map(function (c) {
+      var n = httpsOnly ? c.https : c.n;
+      if (!n) return '';
+      var hit = 0;
+      if (!term) hit = n;
+      else if (c._q.indexOf(term) !== -1) hit = n;
+      else {
+        for (var i = 0; i < c.s.length; i++) {
+          if (httpsOnly && !c.s[i][3]) continue;
+          if ((c.s[i][0] + ' ' + c.s[i][1]).toLowerCase().indexOf(term) !== -1) hit++;
+        }
+      }
+      if (!hit) return '';
+      shownCountries++; shownStations += hit;
+      return '<details class="country" data-cc="' + esc(c.cc) + '">' +
+        '<summary><span class="flag">' + esc(c.flag) + '</span>' +
+        '<span class="name">' + esc(c.name) + '</span>' +
+        '<span class="n">' + nf(hit) + (hit === 1 ? ' station' : ' stations') + '</span></summary>' +
+        '<div class="rows" data-pending="1"></div></details>';
+    }).join('');
+
+    grid.innerHTML = html || '<p style="color:var(--muted)">Nothing matches that.</p>';
+    countEl.textContent = nf(shownCountries) + (shownCountries === 1 ? ' country · ' : ' countries · ') +
+      nf(shownStations) + (shownStations === 1 ? ' station' : ' stations');
+
+    Array.prototype.forEach.call(grid.querySelectorAll('details.country'), function (el) {
+      el.addEventListener('toggle', function () {
+        var box = el.querySelector('.rows');
+        if (!el.open || !box.dataset.pending) return;
+        var c = DATA.countryList.filter(function (x) { return x.cc === el.dataset.cc; })[0];
+        box.innerHTML = rowsHTML(c, q.value.trim().toLowerCase(), onlyHttps.checked);
+        delete box.dataset.pending;
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
