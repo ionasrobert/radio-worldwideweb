@@ -1,6 +1,6 @@
 {
-  "version": 20260819,
-  "updated": "2026-08-19",
+  "version": 20260905,
+  "updated": "2026-09-05",
   "rights": [
     {
       "id": "cro-public-redistribution",
@@ -31,6 +31,26 @@
       "allowsAds": false,
       "requiresAdFreeApp": false,
       "adsNote": "No retransmission or advertising restriction found in WFMU's terms, but WFMU is a listener-supported non-commercial station. Ads suppressed until written confirmation via wfmu.org/reachout.html."
+    },
+    {
+      "id": "orange94-published-urls",
+      "broadcaster": "ORANGE 94.0",
+      "summary": "**ORANGE 94.0**, Vienna's free radio, publishes its live stream URL for use in browsers and radio apps, and is played from exactly that published URL.",
+      "policyTitle": "ORANGE 94.0 — published stream URL for browsers and radio apps",
+      "policyURL": "https://o94.at/en/ueber-orange/orange-94-0-hoeren",
+      "allowsAds": false,
+      "requiresAdFreeApp": false,
+      "adsNote": "The listen page publishes the stream URL for radio apps and says nothing about advertising, but ORANGE 94.0 describes itself as werbefrei and nichtkommerziell. Ads suppressed until written confirmation from office@o94.at."
+    },
+    {
+      "id": "rabe-published-urls",
+      "broadcaster": "Radio Bern RaBe",
+      "summary": "**Radio Bern RaBe** publishes its live stream URLs on its own reception page and names third-party radio apps as a way to listen; the station plays from one of those published URLs.",
+      "policyTitle": "Radio Bern RaBe — reception page with the published stream URLs",
+      "policyURL": "https://rabe.ch/empfangen",
+      "allowsAds": false,
+      "requiresAdFreeApp": false,
+      "adsNote": "RaBe is a non-commercial community station that describes its programme as running 'ohne Werbeunterbrueche'. Ads suppressed until written confirmation from rabe@rabe.ch."
     }
   ],
   "stations": [
@@ -429,6 +449,30 @@
       "logo": "https://wfmu.org/apple-touch-icon.png",
       "format": "mp3",
       "rightsBasis": "wfmu-published-urls"
+    },
+    {
+      "id": "fc1a74c6-85f0-5f80-884f-4216b8350549",
+      "name": "ORANGE 94.0",
+      "country": "Austria",
+      "countryCode": "at",
+      "flag": "🇦🇹",
+      "streamURL": "https://securestream.o94.at/live.mp3",
+      "genre": "community radio;free radio;multilingual;vienna",
+      "logo": "https://o94.at/favicon-180x180.png",
+      "format": "mp3",
+      "rightsBasis": "orange94-published-urls"
+    },
+    {
+      "id": "fe8874ec-ec59-56e1-86b6-7cc0eb31ea87",
+      "name": "Radio Bern RaBe",
+      "country": "Switzerland",
+      "countryCode": "ch",
+      "flag": "🇨🇭",
+      "streamURL": "https://stream.rabe.ch/livestream/rabe-mid.mp3",
+      "genre": "community radio;culture;alternative;bern",
+      "logo": "https://rabe.ch/favicon/apple-touch-icon.png",
+      "format": "mp3",
+      "rightsBasis": "rabe-published-urls"
     }
   ]
 }
